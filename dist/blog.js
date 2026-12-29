@@ -351,7 +351,7 @@ class BlogManager {
         `;
       } else if (hasContentFile && isLongPost) {
         contentHtml = `
-          ${post.excerpt ? `<p class="text-gray-600 dark:text-gray-400 italic mb-4">${post.excerpt}</p>` : ''}
+          ${post.excerpt ? `<p class="text-gray-600 dark:text-gray-400 italic mb-4 whitespace-pre-line">${post.excerpt}</p>` : ''}
           <a href="./blog-post.html?id=${post.id}" class="inline-block mt-4 text-blue-600 dark:text-blue-400 hover:underline font-signika">
             Read more →
           </a>
