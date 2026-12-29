@@ -19,3 +19,5 @@ so, behind my glass pane,\
 I know they’re free.
 
 ![Grackles in my backyard](./assets/grackles.jpeg)
+P.S. [The Common Grackle](https://www.allaboutbirds.org/guide/Common_Grackle/overview) is an North American blackbird. They often form massive flocks to forage and roost in the winters. The above picture shows a flock of them in my backyard, with the image below showing another outside the Austin airport. Both pictures were taken on nice warm days in ~November.
+![Grackles in AUS](./assets/grackles_austin.jpeg)
