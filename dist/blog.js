@@ -11,6 +11,7 @@ function parseMarkdown(text) {
   const lines = text.split('\n');
   const processed = [];
   let inList = false, listType = null;
+  let paragraphLines = [];
   
   const closeList = () => {
     if (inList) {
@@ -19,24 +20,37 @@ function parseMarkdown(text) {
       listType = null;
     }
   };
+
+  const flushParagraph = () => {
+    if (paragraphLines.length) {
+      processed.push(`<p class="mb-4 leading-relaxed">${paragraphLines.join('')}</p>`);
+      paragraphLines = [];
+    }
+  };
   
   for (const line of lines) {
     const hasHardBreak = /\\$/.test(line) || / {2,}$/.test(line);
     const trimmed = line.trim().replace(/\\$/, '');
-    if (!trimmed) continue;
+    if (!trimmed) {
+      flushParagraph();
+      continue;
+    }
     
     // Headers
     if (trimmed.startsWith('###')) {
+      flushParagraph();
       closeList();
       processed.push(`<h3 class="text-xl font-signika font-bold mt-4 mb-2">${trimmed.slice(4)}</h3>`);
       continue;
     }
     if (trimmed.startsWith('##')) {
+      flushParagraph();
       closeList();
       processed.push(`<h2 class="text-2xl font-signika font-bold mt-6 mb-3">${trimmed.slice(3)}</h2>`);
       continue;
     }
     if (trimmed.startsWith('#')) {
+      flushParagraph();
       closeList();
       processed.push(`<h1 class="text-3xl font-signika font-bold mt-8 mb-4">${trimmed.slice(2)}</h1>`);
       continue;
@@ -47,6 +61,7 @@ function parseMarkdown(text) {
     const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
     
     if (ulMatch) {
+      flushParagraph();
       if (!inList || listType !== 'ul') {
         closeList();
         processed.push('<ul class="list-disc ml-6 mb-4">');
@@ -55,6 +70,7 @@ function parseMarkdown(text) {
       }
       processed.push(`<li class="mb-1">${ulMatch[1]}</li>`);
     } else if (olMatch) {
+      flushParagraph();
       if (!inList || listType !== 'ol') {
         closeList();
         processed.push('<ol class="list-decimal ml-6 mb-4">');
@@ -65,13 +81,15 @@ function parseMarkdown(text) {
     } else {
       closeList();
       if (trimmed.startsWith('__CODEBLOCK__')) {
+        flushParagraph();
         const [, lang, code] = trimmed.match(/^__CODEBLOCK__(\w+)__(.+?)__CODEBLOCK__$/) || [];
         if (lang) processed.push(`<pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto my-4"><code class="language-${lang}">${code}</code></pre>`);
       } else {
-        processed.push(`<p class="mb-4 leading-relaxed">${trimmed}${hasHardBreak ? '<br>' : ''}</p>`);
+        paragraphLines.push(`${trimmed}${hasHardBreak ? '<br>' : ' '}`);
       }
     }
   }
+  flushParagraph();
   closeList();
   
   // Inline formatting
