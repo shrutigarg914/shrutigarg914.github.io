@@ -21,7 +21,8 @@ function parseMarkdown(text) {
   };
   
   for (const line of lines) {
-    const trimmed = line.trim();
+    const hasHardBreak = /\\$/.test(line) || / {2,}$/.test(line);
+    const trimmed = line.trim().replace(/\\$/, '');
     if (!trimmed) continue;
     
     // Headers
@@ -67,7 +68,7 @@ function parseMarkdown(text) {
         const [, lang, code] = trimmed.match(/^__CODEBLOCK__(\w+)__(.+?)__CODEBLOCK__$/) || [];
         if (lang) processed.push(`<pre class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg overflow-x-auto my-4"><code class="language-${lang}">${code}</code></pre>`);
       } else {
-        processed.push(`<p class="mb-4 leading-relaxed">${trimmed}</p>`);
+        processed.push(`<p class="mb-4 leading-relaxed">${trimmed}${hasHardBreak ? '<br>' : ''}</p>`);
       }
     }
   }

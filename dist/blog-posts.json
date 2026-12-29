@@ -31,6 +31,9 @@
       "excerpt": "Look Ma,\n\nthe grackles that often descend upon our backyard, ebony leaves peeling off dead branches,\nthere they now glide in the midst of this nor’easter.",
       "length": "long",
       "contentFile": "./blog-posts/2026-12-28-wilderness-grackles.md",
+      "style": {
+        "titleClass": "text-3xl md:text-4xl font-signika font-bold text-center"
+      },
       "images": []
     }
   ]
