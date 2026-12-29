@@ -7,7 +7,7 @@ torn away from the flock, twirling, gliding, falling ever upwards from the flood
 Do you think they are fleeing?\
 
 these bare winter branches offer no shade from the hail\
-on this journey to an unknown home.\
+on this journey to an unfamiliar home.\
 
 Will they end up where they're meant to be?\
 
