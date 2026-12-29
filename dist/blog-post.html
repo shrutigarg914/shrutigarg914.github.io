@@ -223,7 +223,7 @@
         <article class="${styles.articleClass}">
           <div class="${styles.containerClass}">
             <div class="flex items-center justify-between mb-4">
-              <h1 class="${styles.titleClass}">${post.title}</h1>
+              <h1 class="${post.postTitleClass || styles.titleClass}">${post.title}</h1>
               ${post.isPrivate ? '<span class="px-2 py-1 text-xs bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded">Private</span>' : ''}
             </div>
             <div class="${styles.contentClass}">${content}</div>
