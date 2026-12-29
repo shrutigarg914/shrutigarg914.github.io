@@ -95,7 +95,8 @@ Or integrate with:
   "tags": ["tag1", "tag2"],
   "isPrivate": false,
   "excerpt": "Brief description",
-  "content": "# My Post\n\nContent here...",
+  "length": "short",
+  "contentFile": "./blog-posts/2024-12-20-my-post.md",
   "template": "minimal"  // Optional
 }
 ```
@@ -112,6 +113,7 @@ Or integrate with:
   "tags": ["essay"],
   "isPrivate": false,
   "excerpt": "Description",
+  "length": "long",
   "contentFile": "./blog-posts/2024-12-20-my-post.md",
   "template": "wide"  // Optional
 }
@@ -130,4 +132,3 @@ Or integrate with:
 - `BLOG_README.md` - Complete blog system docs
 - `blog-email-guide.md` - Email & privacy detailed guide
 - `email-digest-helper.js` - Email digest generation
-

@@ -7,7 +7,7 @@ This blog system supports both short microblog posts and long-form content (2000
 ## How It Works
 
 ### Short Posts (Under ~500 words)
-Store content directly in `blog-posts.json` using the `content` field:
+Store content in a Markdown file and mark it with `"length": "short"`:
 
 ```json
 {
@@ -17,7 +17,8 @@ Store content directly in `blog-posts.json` using the `content` field:
   "tags": ["update"],
   "isPrivate": false,
   "excerpt": "A quick update about my day.",
-  "content": "# Quick Update\n\nThis is a short post stored directly in JSON...",
+  "length": "short",
+  "contentFile": "./blog-posts/quick-update.md",
   "images": []
 }
 ```
@@ -33,6 +34,7 @@ Store content in separate markdown files in the `blog-posts/` directory and refe
   "tags": ["essay", "philosophy"],
   "isPrivate": false,
   "excerpt": "A deep dive into an interesting topic...",
+  "length": "long",
   "contentFile": "./blog-posts/my-long-essay.md",
   "images": []
 }
@@ -52,15 +54,10 @@ dist/
 
 ## Adding a New Post
 
-### Option 1: Short Post
-1. Open `blog-posts.json`
-2. Add a new entry to the `posts` array
-3. Include the `content` field with your markdown
-
-### Option 2: Long Post
 1. Create a new `.md` file in `blog-posts/` directory (e.g., `2024-12-20-my-post.md`)
-2. Write your content in markdown
-3. Add an entry to `blog-posts.json` with `contentFile` pointing to your markdown file
+2. Write the post content in Markdown
+3. Add an entry to `blog-posts.json` with `contentFile` and either `"length": "short"` or `"length": "long"`
+4. Short posts render fully on the index; long posts show the excerpt and a `Read more` link
 
 ## Markdown Features Supported
 

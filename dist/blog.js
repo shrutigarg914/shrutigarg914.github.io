@@ -281,7 +281,8 @@ class BlogManager {
 
     container.innerHTML = this.filteredPosts.map(post => {
       const styles = this.getPostStyles(post);
-      const hasContentFile = post.contentFile && !post.content;
+      const hasContentFile = Boolean(post.contentFile);
+      const isLongPost = post.length === 'long';
       const postId = `post-${post.id}`;
       const isPrivateAndLocked = post.isPrivate && !this.isAuthenticated;
       
@@ -296,9 +297,7 @@ class BlogManager {
           const wordCount = this.getWordCount(fullContent);
           needsTruncation = wordCount > 600;
           truncatedContent = needsTruncation ? this.truncateContent(fullContent, 600) : fullContent;
-        } else if (hasContentFile) {
-          // For external files, assume they might be long (will check after loading)
-          // We'll show excerpt + read more link
+        } else if (hasContentFile && isLongPost) {
           needsTruncation = true;
         }
       }
@@ -331,16 +330,16 @@ class BlogManager {
             Read more →
           </a>
         `;
-      } else if (hasContentFile) {
-        // External file - show excerpt and loading, will link to full page
+      } else if (hasContentFile && isLongPost) {
         contentHtml = `
           ${post.excerpt ? `<p class="text-gray-600 dark:text-gray-400 italic mb-4">${post.excerpt}</p>` : ''}
           <a href="./blog-post.html?id=${post.id}" class="inline-block mt-4 text-blue-600 dark:text-blue-400 hover:underline font-signika">
             Read more →
           </a>
         `;
+      } else if (hasContentFile) {
+        contentHtml = `<div class="${styles.contentClass}" id="${postId}-content">Loading...</div>`;
       } else if (post.content) {
-        // Full content (short post)
         contentHtml = `<div class="${styles.contentClass}" id="${postId}-content">${parseMarkdown(fullContent)}</div>`;
       }
 
@@ -349,7 +348,7 @@ class BlogManager {
         <article class="${styles.articleClass}" id="${postId}">
           <div class="${styles.containerClass}">
             <div class="flex items-center justify-between mb-4">
-              ${needsTruncation || hasContentFile ? 
+              ${isLongPost || needsTruncation ?
                 `<a href="./blog-post.html?id=${post.id}" class="${styles.titleClass} hover:opacity-80 transition-opacity">${post.title}</a>` :
                 `<h2 class="${styles.titleClass}">${post.title}</h2>`
               }
@@ -367,7 +366,7 @@ class BlogManager {
 
     // Load external files
     this.filteredPosts.forEach(async post => {
-      if (post.contentFile && !post.content && (!post.isPrivate || this.isAuthenticated)) {
+      if (post.contentFile && (!post.isPrivate || this.isAuthenticated)) {
         const el = document.getElementById(`post-${post.id}-content`);
         if (el) {
           const markdownContent = await this.loadContentFile(post.contentFile);
