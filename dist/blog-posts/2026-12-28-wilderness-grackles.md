@@ -1,7 +1,4 @@
-Look Ma,\
-
-the grackles that often descend upon our backyard, ebony leaves peeling off dead branches,\
-there they now glide in the midst of this nor’easter.\
+Look Ma, the grackles that often descend upon our backyard, ebony leaves peeling off dead branches, there they now glide in the midst of this nor’easter.\
 From my window, they look like scraps,\
 torn away from the flock, twirling, gliding, falling ever upwards from the flooded grass.\
 
